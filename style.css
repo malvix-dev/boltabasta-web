@@ -1,0 +1,49 @@
+@font-face { font-family: Baloo; src: url(fonts/BalooBhaijaan2.ttf); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Nastaliq; src: url(fonts/NotoNastaliqUrdu.ttf); font-weight: 400 700; font-display: swap; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+
+:root {
+  --ink: #412402;
+  --red: #e8363d;
+  --yellow: #ffc91f;
+  --teal: #0fb5ae;
+  --link: #0b5cad;
+  --page: #ffffff;
+  --scallop: 44px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+[lang="ur"] { font-family: Nastaliq, serif; line-height: 2.3; }
+
+/* The painted board of the truck on the app's first screen. */
+.board { position: relative; padding: 28px 20px 24px; background: var(--red); color: #fff; text-align: center; margin-bottom: calc(var(--scallop) + 12px); }
+.board::before, .board::after { content: ""; position: absolute; inset: auto 0; height: calc(var(--scallop) / 2); background-repeat: repeat-x; background-position: 50% 0; background-size: var(--scallop) 100%; }
+.board::before { top: 100%; margin-top: 7px; background-image: radial-gradient(circle at 50% 0, var(--yellow) calc(var(--scallop) / 2 - .5px), transparent calc(var(--scallop) / 2)); border-top: 0; }
+.board::after { top: 100%; background-image: radial-gradient(circle at 50% 0, var(--red) calc(var(--scallop) / 2 - .5px), transparent calc(var(--scallop) / 2)); }
+.board h1 { margin: 0; font: 700 clamp(1.9rem, 6vw, 2.8rem)/1.15 Baloo, system-ui, sans-serif; text-wrap: balance; }
+.board h1[lang="ur"] { font: 700 clamp(2.6rem, 10vw, 4.2rem)/2 Nastaliq, serif; color: var(--yellow); }
+.board p { margin: 6px 0 0; }
+.board img { display: block; margin: 0 auto 4px; border-radius: 24%; }
+.board .home { color: #fff; display: inline-flex; align-items: center; gap: 10px; font: 700 1.1rem Baloo, system-ui, sans-serif; margin-bottom: 14px; }
+.board .home img { margin: 0; }
+
+main, footer { max-width: 42rem; margin: 0 auto; padding: 0 20px; }
+h2 { font: 700 1.45rem/1.25 Baloo, system-ui, sans-serif; margin: 2.2rem 0 .4rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.3rem; }
+li { margin-bottom: .35rem; }
+li::marker { color: var(--red); }
+.short { border-left: 6px solid var(--teal); padding: 2px 0 2px 18px; margin-bottom: 1.5rem; }
+.short[dir="rtl"] { border-left: 0; border-right: 6px solid var(--teal); padding: 2px 18px 2px 0; }
+.short p:last-child { margin-bottom: 0; }
+.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; margin: 2rem 0; }
+.links a { display: block; padding: 10px 22px; border-radius: 14px; background: var(--yellow); color: var(--ink); font: 700 1.1rem Baloo, system-ui, sans-serif; text-decoration: none; box-shadow: 0 4px 0 #c98f00; }
+.links a:active { transform: translateY(3px); box-shadow: 0 1px 0 #c98f00; }
+footer { margin-top: 3rem; padding-bottom: 2.5rem; font-size: .95rem; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --page: #21160a; --ink: #fbeedb; --link: #8cc8ff; --red: #b3232a; }
+  .links a { color: #412402; }
+}
